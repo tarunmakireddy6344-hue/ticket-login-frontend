@@ -1,0 +1,66 @@
+<main class="login-container">
+  <!-- Decorative background elements -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="glass-panel">
+    <div class="login-header">
+      <h1>Ticket Portal</h1>
+      <p>Sign in to access your tickets</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      
+      <!-- Error Message Banner -->
+      @if (errorMessage()) {
+        <div class="error-banner">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Success Message Banner -->
+      @if (successMessage()) {
+        <div class="success-banner">
+          {{ successMessage() }}
+        </div>
+      }
+
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          [(ngModel)]="credentials.username" 
+          required 
+          placeholder="Enter username (e.g. admin)"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="credentials.password" 
+          required 
+          placeholder="Enter password (e.g. password123)"
+        />
+      </div>
+
+      <button type="submit" id="signin-btn" class="submit-btn" [disabled]="!loginForm.form.valid || isLoading()">
+        @if (isLoading()) {
+          <span class="spinner"></span>
+        } @else {
+          Sign In
+        }
+      </button>
+
+      <div class="footer-links">
+        <a href="#">Forgot Password?</a>
+      </div>
+    </form>
+  </div>
+</main>
