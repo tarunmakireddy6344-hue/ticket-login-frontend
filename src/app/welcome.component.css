@@ -124,6 +124,8 @@
 .cards-grid .service-card:nth-child(2) { animation-delay: 0.2s; }
 .cards-grid .service-card:nth-child(3) { animation-delay: 0.3s; }
 .cards-grid .service-card:nth-child(4) { animation-delay: 0.4s; }
+.cards-grid .service-card:nth-child(5) { animation-delay: 0.5s; }
+
 
 .service-card::before {
   content: '';
@@ -167,7 +169,11 @@
 .shopping-card:hover .card-icon { background: rgba(236, 72, 153, 0.2); color: #f472b6; }
 .travel-card:hover .card-icon { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
 .hotel-card:hover .card-icon { background: rgba(251, 146, 60, 0.2); color: #fdba74; }
-.news-card:hover .card-icon { background: rgba(167, 139, 250, 0.2); color: #d8b4fe; }
+.zomato-card:hover .card-icon { background: rgba(167, 139, 250, 0.2); color: #d8b4fe; }
+.Ride-card:hover .card-icon { 
+  background: rgba(239, 68, 68, 0.2); 
+  color: #f87171; 
+}
 
 .card-content h2 {
   font-size: 1.5rem;
