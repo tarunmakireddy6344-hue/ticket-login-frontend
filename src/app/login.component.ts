@@ -15,11 +15,24 @@ export class LoginComponent {
     password: ''
   };
 
+  signupCredentials = {
+    username: '',
+    password: '',
+    email: ''
+  };
+
   isLoading = signal(false);
+  isSignupModalOpen = signal(false);
   errorMessage = signal('');
   successMessage = signal('');
 
   constructor(private authService: AuthService, private router: Router) {}
+
+  toggleSignupModal(show: boolean) {
+    this.isSignupModalOpen.set(show);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+  }
 
   onSubmit() {
     this.errorMessage.set('');
@@ -44,6 +57,35 @@ export class LoginComponent {
           this.errorMessage.set('Invalid credentials. Please try again.');
         } else {
           this.errorMessage.set('An error occurred connecting to the server. Is it running?');
+        }
+      }
+    });
+  }
+
+  onSignup() {
+    this.errorMessage.set('');
+    this.successMessage.set('');
+    this.isLoading.set(true);
+
+    this.authService.signup(this.signupCredentials).subscribe({
+      next: (response) => {
+        this.isLoading.set(false);
+        if (response.success) {
+          this.successMessage.set(response.message);
+          setTimeout(() => {
+            this.toggleSignupModal(false);
+            // Autofill the login form with the new credentials
+            this.credentials.username = this.signupCredentials.username;
+            this.credentials.password = this.signupCredentials.password;
+          }, 2000); // Give user time to read the success message
+        }
+      },
+      error: (error) => {
+        this.isLoading.set(false);
+        if (error.status === 400) {
+          this.errorMessage.set(error.error.message || 'Username already exists.');
+        } else {
+          this.errorMessage.set('An error occurred during signup.');
         }
       }
     });
