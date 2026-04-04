@@ -23,6 +23,8 @@ export class LoginComponent {
 
   isLoading = signal(false);
   isSignupModalOpen = signal(false);
+  isForgotPasswordModalOpen = signal(false);
+  forgotPasswordEmail = signal('');
   errorMessage = signal('');
   successMessage = signal('');
 
@@ -30,6 +32,12 @@ export class LoginComponent {
 
   toggleSignupModal(show: boolean) {
     this.isSignupModalOpen.set(show);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+  }
+
+  toggleForgotPasswordModal(show: boolean) {
+    this.isForgotPasswordModalOpen.set(show);
     this.errorMessage.set('');
     this.successMessage.set('');
   }
@@ -89,5 +97,21 @@ export class LoginComponent {
         }
       }
     });
+  }
+
+  onForgotPassword() {
+    this.isLoading.set(true);
+    this.errorMessage.set('');
+    this.successMessage.set('');
+    
+    // Simulate API call
+    setTimeout(() => {
+      this.isLoading.set(false);
+      this.successMessage.set('A password reset link has been sent to your email.');
+      
+      setTimeout(() => {
+        this.toggleForgotPasswordModal(false);
+      }, 3000);
+    }, 1000);
   }
 }
